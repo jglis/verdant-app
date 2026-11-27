@@ -1,23 +1,31 @@
-VERDANT 2.0 – UPDATE
+VERDANT V4.1 — database diagnostics
 
-Before updating, open Verdant > Settings > Export backup and save the JSON somewhere private (not GitHub). The original localStorage key is unchanged, so existing diary entries and targets should remain on the same origin and browser.
+Back up from Settings, then upload index.html, app.js, sw.js and README.txt to the root of verdant-app. No native rebuild required for this patch.
 
-1. Extract the ZIP. Open your existing verdant-app repository on GitHub.
-2. Add file > Upload files. Upload app.js, index.html, sw.js and README.txt directly to the repository root, replacing the older versions. The ZIP also includes the unchanged icons, manifest and .nojekyll for a complete install.
-3. Commit changes, check Actions for a successful Pages deployment and reopen the same app URL. If needed, close and reopen the iPhone app and refresh Safari. Do not clear browser data unless you have a backup.
+Polish search tries the world endpoint with an explicit Poland country filter if the Polish host fails (except rate limit errors). Results on fallback must have the Poland country tag. All search errors display host and reason when available, without API keys. Search interval is now 20 seconds to reduce requests; no automatic retry on HTTP 429. USDA personal keys must be entered independently in Safari and the installed app.
 
-NEW FEATURES
-- Camera scanner via ZXing Browser 0.1.5 (downloaded from jsDelivr on demand). Requires internet on first scanner use, HTTPS and camera permission. Manual barcode lookup remains available. Camera frames stay on the device; the barcode is sent to Open Food Facts.
-- UK and Poland product searches via Open Food Facts legacy keyword search, with UK/Poland/world filters, up to 50 results per selected database and deduplication. Generic USDA search remains available. Some services may rate limit or block requests; use a free personal USDA key if needed. No paid service is required. Search results are not exhaustive.
-- Food portions: eggs by size/count, fruit by piece, bread by slice, selected foods by cup/spoon, products by serving or pack if supplied in grams. Grams always available. Generic portion weights are approximate edible weights; use measured grams for precision.
-- Partial nutrient coverage is explicitly shown. Product labels may omit most vitamins and minerals. No missing nutrient is treated as a measured zero.
+V4 features and localStorage keys unchanged. Full live iPhone network testing not performed. If network errors persist, a native networking bridge may be needed.
 
-DATA SOURCES
-Open Food Facts (ODbL): https://world.openfoodfacts.org/ and https://world.openfoodfacts.org/data
-USDA FoodData Central: https://fdc.nal.usda.gov/
-ZXing browser (MIT): https://github.com/zxing-js/browser
-Starter foods are rounded estimates, not complete lab profiles.
+VERDANT V4.0 — SMART NUTRITION & APPEARANCE
 
-TESTING: JavaScript syntax and local calculations tested; live camera, browser permissions, cross-origin database responses and physical iPhone operation not tested in this environment.
+UPDATE (existing iPhone app and website)
+1. Export a backup from Settings in the installed app; keep it private.
+2. Extract this ZIP and upload all four files directly into the root of your existing verdant-app repository, replacing their V3 versions. Keep the existing icons, manifest and .nojekyll. Do NOT upload to verdant-ios or upload the ZIP itself.
+3. Commit changes. Check GitHub Actions for a successful Pages deployment. Fully close and reopen the iPhone app. Visit https://jglis.github.io/verdant-app/ in Safari to confirm the new version is served. If necessary refresh Safari, but do not clear saved app data.
+4. Check Settings for Version 4.0 and Appearance. Your localStorage key is unchanged. The native wrapper loads the hosted page; no new IPA is needed. Its native safe-area background may remain light.
 
-V3 update: Recipes tab, saved meals from diary, recent foods, ingredient builder, serving-based recipe logging and recorded nutrient-gap suggestions. Upload index.html, app.js, sw.js and README.txt to repository root, replacing existing files. Export a diary backup before updating. Keep manifest and icons from V2; existing local storage key is unchanged. Recommendations use known nutrient values from your local library; missing data is not zero intake. Native wrapper source is a separate download.
+APPEARANCE
+Light, Dark and System modes; setting is stored locally. The energy card has a responsive grid, separated units, smaller ring on narrow devices, responsive macro text and flexible spacing. The native system bars are not controlled by this web update.
+
+ESTIMATES
+Barcode 4335619241879 (orange and kiwi juice) uses an unconfirmed 80:20 mass ratio of raw orange juice and raw whole green kiwi as a proxy; it is LOW confidence. Adjust the ratio in the food sheet if known. Processing, storage and filtration can change the nutrient profile. Not a measured product profile. Missing fibre, iodine, biotin and other unverified values are not invented. A small set of simple foods can be matched automatically when name and reported macros agree. For other branded products, use Smart nutrient estimates > Find a comparable food (USDA); select a genuinely similar reference. Warning appears for substantial macro mismatches. No paid AI needed. Use a free USDA API key if the demo key hits its rate limit.
+
+Reported values are preserved when estimating. Estimated values are marked ~ or Est. and stored with a reference, method and confidence label. Enter verified label values/correct estimates in the food sheet. A correction applies to the food being logged and is cached by barcode; newly reported Open Food Facts values take precedence on future lookups. Estimates can be removed or excluded from totals in Settings. Previously logged entries remain unchanged unless edited individually. Estimates are cached locally, not uploaded to a remote database. Unknown values remain unknown. Generic starter values are still approximate. Daily targets are not medical advice.
+
+REFERENCES
+USDA FoodData Central orange juice raw, FDC 169098, and green kiwi raw, FDC 168153 (SR Legacy), rounded reference amounts per 100 g. https://fdc.nal.usda.gov/
+Open Food Facts (ODbL): https://world.openfoodfacts.org/
+FAO/INFOODS food matching guidance: https://www.fao.org/infoods/infoods/standards-guidelines/en/
+
+TESTING
+JavaScript syntax and 13 automated logic assertions passed (label precedence, mix, unknown values, simple match, totals, estimate toggle, theme state, persistence). Browser rendering was blocked by the test environment. Physical iPhone appearance, camera and live API requests are not verified. Back up before updating.
