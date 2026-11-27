@@ -1,28 +1,21 @@
-VERDANT. | VERSION 1.0
-Free, local-first nutrition tracker for iPhone and desktop.
+VERDANT 2.0 – UPDATE
 
-INSTALL ON IPHONE (FREE HOSTING)
-1. Create a free GitHub account at https://github.com if needed.
-2. Create a new PUBLIC repository named verdant-app. Do not upload personal backups or API keys.
-3. Extract the ZIP. Upload all the extracted files directly into the repository root using Add file > Upload files, then Commit changes.
-4. Open repository Settings > Pages. Under Build and deployment choose Deploy from a branch, main, / (root), then Save.
-5. When GitHub Pages displays the live website link, open it in Safari on your iPhone. Use Share > Add to Home Screen (enable Open as Web App if offered).
-6. Launch Verdant from the home screen. Open Settings to edit nutritional targets. For full online search, obtain a free personal USDA API key at https://fdc.nal.usda.gov/api-guide/ and paste it into Settings. DEMO_KEY is limited.
+Before updating, open Verdant > Settings > Export backup and save the JSON somewhere private (not GitHub). The original localStorage key is unchanged, so existing diary entries and targets should remain on the same origin and browser.
 
-TRY ON A COMPUTER
-Open index.html in a modern browser for a basic test, or run `python -m http.server 8000` in the extracted folder and visit http://localhost:8000. Offline service worker requires HTTPS or localhost. Direct file mode may restrict storage and online lookups.
+1. Extract the ZIP. Open your existing verdant-app repository on GitHub.
+2. Add file > Upload files. Upload app.js, index.html, sw.js and README.txt directly to the repository root, replacing the older versions. The ZIP also includes the unchanged icons, manifest and .nojekyll for a complete install.
+3. Commit changes, check Actions for a successful Pages deployment and reopen the same app URL. If needed, close and reopen the iPhone app and refresh Safari. Do not clear browser data unless you have a backup.
 
-FEATURES
-- 30 tracked nutrients including energy, macros, fibre, vitamins, minerals and choline.
-- Gram-based food logging, meal categories, date navigation, edit/delete, saved and custom food entries.
-- Online USDA Foundation/SR Legacy food search and Open Food Facts barcode number lookup.
-- 15 approximate starter foods for offline use. They are NOT verified full nutrient profiles.
-- Daily and 7-day analysis, editable targets, JSON backup and restore, no cloud database.
+NEW FEATURES
+- Camera scanner via ZXing Browser 0.1.5 (downloaded from jsDelivr on demand). Requires internet on first scanner use, HTTPS and camera permission. Manual barcode lookup remains available. Camera frames stay on the device; the barcode is sent to Open Food Facts.
+- UK and Poland product searches via Open Food Facts legacy keyword search, with UK/Poland/world filters, up to 50 results per selected database and deduplication. Generic USDA search remains available. Some services may rate limit or block requests; use a free personal USDA key if needed. No paid service is required. Search results are not exhaustive.
+- Food portions: eggs by size/count, fruit by piece, bread by slice, selected foods by cup/spoon, products by serving or pack if supplied in grams. Grams always available. Generic portion weights are approximate edible weights; use measured grams for precision.
+- Partial nutrient coverage is explicitly shown. Product labels may omit most vitamins and minerals. No missing nutrient is treated as a measured zero.
 
-LIMITATIONS
-The app has not been tested on a physical iPhone or with live API responses in this environment. A hosted HTTPS URL is required for installation and offline caching. A barcode can be typed, not camera-scanned. No AI, recipe builder, Apple Health integration, or automatic nutrient gap food recommendations yet. Nutrient database coverage varies: missing data is kept unknown, not assumed zero. Nutrition estimates are not medical advice. Reference targets are illustrative adult male US DRI values and example energy/macros; they are editable. Saved data is local, not synced or encrypted, and can be lost when browser data is removed. Export regular backups. Search terms and the USDA key go directly to USDA; barcodes go to Open Food Facts. The API key is excluded from backup exports. API limits and availability may change.
+DATA SOURCES
+Open Food Facts (ODbL): https://world.openfoodfacts.org/ and https://world.openfoodfacts.org/data
+USDA FoodData Central: https://fdc.nal.usda.gov/
+ZXing browser (MIT): https://github.com/zxing-js/browser
+Starter foods are rounded estimates, not complete lab profiles.
 
-SOURCES
-USDA FoodData Central (public-domain data): https://fdc.nal.usda.gov/api-guide/
-Open Food Facts (ODbL): https://world.openfoodfacts.org/terms-of-use
-GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+TESTING: JavaScript syntax and local calculations tested; live camera, browser permissions, cross-origin database responses and physical iPhone operation not tested in this environment.
