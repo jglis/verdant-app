@@ -19,3 +19,5 @@ ZXing browser (MIT): https://github.com/zxing-js/browser
 Starter foods are rounded estimates, not complete lab profiles.
 
 TESTING: JavaScript syntax and local calculations tested; live camera, browser permissions, cross-origin database responses and physical iPhone operation not tested in this environment.
+
+V3 update: Recipes tab, saved meals from diary, recent foods, ingredient builder, serving-based recipe logging and recorded nutrient-gap suggestions. Upload index.html, app.js, sw.js and README.txt to repository root, replacing existing files. Export a diary backup before updating. Keep manifest and icons from V2; existing local storage key is unchanged. Recommendations use known nutrient values from your local library; missing data is not zero intake. Native wrapper source is a separate download.
