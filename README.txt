@@ -1,3 +1,4 @@
-VERDANT V6.5 — Inline camera
-Back up your diary. Upload all four files to verdant-app/main, replacing the old files. Settings should show 6.5. Tap the Scan tab to start the live camera behind the barcode frame; tap Scan again to stop. Leaving the scanner stops capture. No separate camera modal on the Food Scanner tab. Browser mode uses free ZXing; native mode uses the optional App.swift update, recommended for the installed iPhone app.
-For native mode, upload the separate App.swift to verdant-ios/main, rebuild IPA with existing Actions workflow, sign and install using the same account and bundle identifier without deleting the old app. It preserves the native database bridge and cold-launch cache fix. Native compilation and actual iPhone camera testing are required. If the camera is denied, use Search and enter the barcode manually.
+VERDANT V6.6 — Supplements, simplified names, custom meals
+Back up diary in Settings. Upload all four files to verdant-app/main, replacing existing files. Check deployment and reopen app. Settings > Check for updates if needed. No IPA rebuild needed if native V6.5 already installed.
+Supplements: Today > Supplements or Add under Supplements. Enter amounts per label serving (not % NRV); log actual quantity. Nutrients add to daily totals.
+Build meal: Today > Build meal for any meal. Add ingredients, review totals, then Log entire meal or Log & save as recipe. Nothing is logged before submission. USDA descriptions remain stored for matching and can be viewed in the portion screen.
